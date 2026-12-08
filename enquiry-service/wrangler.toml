@@ -1,0 +1,26 @@
+name = "akx-enquiries"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Storage for one-time codes and rate limits. Create it with:
+#   npx wrangler kv namespace create KV
+# then paste the id it prints below.
+[[kv_namespaces]]
+binding = "KV"
+id = "PASTE_KV_NAMESPACE_ID"
+
+[vars]
+ALLOWED_ORIGINS = "https://rlikhith02.github.io,https://akkinetix.com,https://www.akkinetix.com"
+WHATSAPP_PROVIDER = "meta"          # "meta" (official WhatsApp Cloud API) or "callmebot" (free, own number)
+DESK_WHATSAPP = "46766218879"       # desk number in international format, digits only
+FROM_EMAIL = "AK Kinetix <verify@akkinetix.com>"
+DESK_EMAIL = "sales@akkinetix.com"  # every enquiry is also emailed here as a backup
+AI_MODEL = "claude-haiku-5-5"
+# GOOGLE_CLIENT_ID = "xxxx.apps.googleusercontent.com"   # same ID as in src/company.js
+
+# Secrets (never put these in this file). Set each with: npx wrangler secret put NAME
+#   TOKEN_SECRET       long random string (signs verification tokens)
+#   RESEND_API_KEY     sends verification codes and desk email copies
+#   ANTHROPIC_API_KEY  optional: AI summary at the top of each WhatsApp message
+#   WA_TOKEN, WA_PHONE_NUMBER_ID, WA_TEMPLATE   for WHATSAPP_PROVIDER = "meta"
+#   CALLMEBOT_KEY                               for WHATSAPP_PROVIDER = "callmebot"
