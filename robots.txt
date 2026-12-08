@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rlikhith02.github.io/akkinetix-website/sitemap.xml
